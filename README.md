@@ -6,6 +6,40 @@
 
 Unity il2cpp reverse engineer
 
+## STFC-Mod fork
+
+This fork keeps the dumper working for [STFC-Mod/mod](https://github.com/STFC-Mod/mod).
+Upstream is [Perfare/Il2CppDumper](https://github.com/Perfare/Il2CppDumper); agents should also read [AGENTS.md](AGENTS.md).
+
+### Requirements
+
+The .NET 10 SDK, pinned by `global.json`. .NET 8 is end of life and no longer targeted.
+
+```
+dotnet build Il2CppDumper/Il2CppDumper.csproj -c Release
+```
+
+### Dump Star Trek Fleet Command on macOS
+
+The game installs under `~/Library/Application Support/Star Trek Fleet Command/Games/Star Trek Fleet Command/Star Trek Fleet Command/default/game/Star Trek Fleet Command.app`.
+The app in `/Applications` is only the launcher.
+
+`GameAssembly.dylib` is a universal binary, so extract the arm64 slice first:
+
+```
+APP="$HOME/Library/Application Support/Star Trek Fleet Command/Games/Star Trek Fleet Command/Star Trek Fleet Command/default/game/Star Trek Fleet Command.app/Contents"
+lipo -thin arm64 -output /tmp/GameAssembly.arm64.dylib "$APP/Frameworks/GameAssembly.dylib"
+dotnet Il2CppDumper/bin/Release/net10.0/Il2CppDumper.dll /tmp/GameAssembly.arm64.dylib \
+  "$APP/Resources/Data/il2cpp_data/Metadata/global-metadata.dat" <output-dir> </dev/null
+```
+
+Keep `dump.cs` and `il2cpp.h` together in the output directory: the mod's `scripts/check-il2cpp-dump.py` reads both.
+A Mac dump lacks Windows-only classes such as `AspectRatioConstraintHandler`, so the checker reports those as missing.
+
+### Contributing
+
+Name branches `fix/xxx` or `feat/xxx`, and open pull requests against this fork, not Perfare's repository.
+
 ## Features
 
 * Complete DLL restore (except code), can be used to extract `MonoBehaviour` and `MonoScript`
