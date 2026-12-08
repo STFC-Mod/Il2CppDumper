@@ -21,7 +21,7 @@ Read the "STFC-Mod fork" section of [README.md](README.md) for run steps.
 ## Changes
 
 - Branches: `fix/xxx` for fixes, `feat/xxx` for features. Rename the branch if the work changes kind.
-- Pull requests target this fork's `master`, never Perfare's repository.
+- Pull requests target this fork's `main`, never Perfare's repository.
 - Keep upstream code recognisable so upstream fixes still merge. Track upstream with an `upstream` remote
   pointing at `https://github.com/Perfare/Il2CppDumper.git`.
 - Stored line endings are LF (`.gitattributes` has `* text=auto`); do not commit whole-file line-ending changes.
